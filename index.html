@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Crimson Reel — Film Production Studio</title>
+<meta name="description" content="Crimson Reel is a film production studio for commercials, music videos, branded films and narrative shorts — from first script to final grade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#121010; --panel:#171413; --line:#2b2523;
+  --ink:#f4ede6; --muted:#b8aa9e; --red:#e5322d; --red2:#ff4a3d; --amber:#ffb03a;
+  --rail:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;min-height:44px}
+::selection{background:var(--red);color:#fff}
+.mono{font-family:"IBM Plex Mono",monospace}
+.bebas{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.02em}
+
+/* ---------- left film rail (desktop) ---------- */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:60;background:#060505;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:22px}
+.rail .holes{position:absolute;top:0;bottom:0;left:7px;width:10px;background-image:radial-gradient(circle at 50% 50%,#2e2825 4px,transparent 4.5px);background-size:10px 34px;opacity:.9}
+.rail .holes.r{left:auto;right:7px}
+.rail-logo{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:22px;letter-spacing:.24em;color:var(--ink)}
+.rail-logo b{color:var(--red2);font-weight:400}
+.rail nav{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.rail nav a{writing-mode:vertical-rl;transform:rotate(180deg);font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:14px 10px;border-radius:8px;transition:.25s}
+.rail nav a:hover{color:#fff;background:#1d1715}
+.rec{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.rec i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+main{margin-left:var(--rail)}
+
+/* ---------- mobile top bar ---------- */
+.topbar{display:none}
+
+/* ---------- hero : camera viewfinder ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-img{position:absolute;inset:-4%;background:url(assets/img1.jpg) center/cover;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-2%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,4,.55),transparent 34%,transparent 46%,rgba(5,4,4,.88) 88%),linear-gradient(90deg,rgba(5,4,4,.72),transparent 55%)}
+.vf{position:absolute;inset:22px;z-index:3;pointer-events:none}
+.vf i{position:absolute;width:44px;height:44px;border:2px solid rgba(244,237,230,.85)}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.vf .focus{position:absolute;top:44%;left:62%;width:92px;height:92px;transform:translate(-50%,-50%);border:1px solid rgba(255,176,58,.0)}
+.vf .focus::before,.vf .focus::after{content:"";position:absolute;background:rgba(255,176,58,.9)}
+.vf .focus::before{left:50%;top:0;width:1px;height:100%}
+.vf .focus::after{top:50%;left:0;height:1px;width:100%}
+.vf .focus b{position:absolute;inset:18px;border:1px solid rgba(255,176,58,.75);border-radius:50%;animation:focusPulse 3.2s ease-in-out infinite}
+@keyframes focusPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.82);opacity:.45}}
+.hud{position:absolute;z-index:4;top:38px;left:44px;right:44px;display:flex;justify-content:space-between;gap:16px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.hud .tc{color:#fff;background:rgba(0,0,0,.45);padding:8px 12px;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+.hud .tc b{color:var(--red2);font-weight:600}
+.hud .meta{text-align:right;color:#e9ded2;text-shadow:0 1px 8px #000;line-height:1.7}
+.hero-body{position:relative;z-index:4;padding:120px 48px 44px;display:grid;grid-template-columns:1.5fr .8fr;gap:36px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+.kicker::before{content:"";width:38px;height:2px;background:var(--red)}
+h1{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:clamp(64px,9.5vw,148px);line-height:.86;text-transform:uppercase}
+h1 .outline{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1 .red{color:var(--red2)}
+.hero-sub{max-width:560px;color:#e3d6c8;font-size:17px;line-height:1.65;margin-top:20px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:4px;font-weight:700;font-size:15px;border:1px solid transparent;transition:.25s;min-height:52px}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 14px 34px -12px rgba(229,50,45,.8)}
+.btn-red:hover{background:var(--red2);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(244,237,230,.45);color:var(--ink);background:rgba(0,0,0,.3);backdrop-filter:blur(4px)}
+.btn-ghost:hover{border-color:#fff;background:rgba(0,0,0,.55)}
+/* clapper slate */
+.slate{background:rgba(10,8,8,.82);border:1px solid #3a312d;backdrop-filter:blur(8px);transform:rotate(1.6deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.slate-top{height:34px;background:repeating-linear-gradient(115deg,#f4ede6 0 26px,#141110 26px 52px);border-bottom:4px solid var(--red)}
+.slate-rows{padding:16px 18px;font-family:"IBM Plex Mono";font-size:12.5px}
+.slate-rows div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #38302c}
+.slate-rows div:last-child{border-bottom:0}
+.slate-rows span{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.slate-rows b{font-weight:600;text-align:right}
+.scroll-hint{position:absolute;z-index:4;right:48px;top:50%;writing-mode:vertical-rl;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#d8c9b8;animation:hint 2.2s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(10px)}}
+
+/* ---------- film strip marquee ---------- */
+.strip{background:#060505;border-block:1px solid var(--line);padding:14px 0;overflow:hidden;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:12px;background-image:radial-gradient(circle at 50% 50%,#3a332f 4px,transparent 4.6px);background-size:36px 12px;z-index:2}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.strip-track{display:flex;gap:14px;width:max-content;padding:16px 0;animation:stripMove 38s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+@keyframes stripMove{to{transform:translateX(-50%)}}
+.frame{position:relative;width:300px;flex:none;border-radius:3px;overflow:hidden}
+.frame img{width:100%;height:172px;object-fit:cover;filter:saturate(.92)}
+.frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:flex;justify-content:space-between}
+.frame figcaption b{color:var(--amber);font-weight:600}
+
+/* ---------- sections ---------- */
+section{padding:96px 48px}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:46px;flex-wrap:wrap}
+.scene-tag{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--red2);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.scene-tag::after{content:"";width:64px;height:1px;background:var(--line)}
+h2{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:clamp(46px,6vw,84px);line-height:.92;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--red2)}
+.sec-head p{max-width:430px;color:var(--muted);line-height:1.7;font-size:15.5px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* services = scene breakdown rows */
+.breakdown{border-top:1px solid var(--line)}
+.scene{border-bottom:1px solid var(--line)}
+.scene-btn{width:100%;background:none;border:0;color:var(--ink);display:grid;grid-template-columns:110px 1fr auto 44px;align-items:center;gap:20px;text-align:left;padding:26px 8px;transition:.25s}
+.scene-btn:hover{background:#141110;padding-left:18px}
+.scene-btn .no{font-family:"IBM Plex Mono";color:var(--red2);font-size:13px;letter-spacing:.18em}
+.scene-btn .t{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(30px,4vw,52px);line-height:1;text-transform:uppercase}
+.scene-btn .d{font-family:"IBM Plex Mono";font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;text-align:right}
+.scene-btn .plus{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:22px;transition:.35s;color:var(--amber)}
+.scene.open .plus{transform:rotate(45deg);background:var(--red);border-color:var(--red);color:#fff}
+.scene-panel{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
+.scene-panel-in{display:grid;grid-template-columns:110px 1fr 1fr;gap:20px;padding:4px 8px 34px}
+.scene-panel p{color:var(--muted);line-height:1.75;font-size:15.5px;max-width:560px}
+.scene-panel ul{list-style:none;display:grid;gap:10px}
+.scene-panel li{display:flex;gap:10px;color:#e6d9cb;font-size:14.5px}
+.scene-panel li::before{content:"▸";color:var(--red2)}
+
+/* work grid */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:11px 20px;border-radius:999px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.filters button:hover{color:#fff;border-color:#574b44}
+.filters button.active{background:var(--red);border-color:var(--red);color:#fff}
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.work{position:relative;overflow:hidden;border-radius:6px;min-height:300px;transition:opacity .45s,transform .45s}
+.work.hide{display:none}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.85)}
+.work:hover img{transform:scale(1.08);filter:saturate(1.1)}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(4,3,3,.92))}
+.work .info{position:absolute;z-index:2;left:22px;right:22px;bottom:20px}
+.work .info small{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.work .info h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:38px;line-height:1;margin-top:6px;text-transform:uppercase}
+.work .info p{color:#d9cbbc;font-size:14px;margin-top:6px;max-width:420px;line-height:1.55}
+.work .play{position:absolute;z-index:2;top:18px;right:18px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);transition:.3s}
+.work:hover .play{background:var(--red);border-color:var(--red);transform:scale(1.1)}
+.w1{grid-column:span 7;min-height:440px}.w2{grid-column:span 5;min-height:440px}
+.w3{grid-column:span 4}.w4{grid-column:span 4}.w5{grid-column:span 4}
+.w6{grid-column:span 12;min-height:360px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--bg2)}
+.stat{padding:36px 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:64px;line-height:1;color:#fff}
+.stat b i{font-style:normal;color:var(--red2)}
+.stat>span{display:block;margin-top:8px;color:var(--muted);font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;line-height:1.6}
+
+/* call sheet process */
+.callsheet{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.callsheet-img{position:sticky;top:36px;border-radius:6px;overflow:hidden}
+.callsheet-img img{width:100%;height:560px;object-fit:cover}
+.callsheet-img figcaption{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.2);padding:10px 14px;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.day{display:grid;grid-template-columns:96px 26px 1fr;gap:16px;position:relative;padding-bottom:38px}
+.day::before{content:"";position:absolute;left:108px;top:26px;bottom:-4px;width:1px;background:linear-gradient(var(--red),var(--line))}
+.day:last-child::before{display:none}
+.day time{font-family:"IBM Plex Mono";font-size:13px;color:var(--amber);padding-top:4px;text-align:right}
+.day .dot{width:15px;height:15px;border-radius:50%;border:3px solid var(--red);background:var(--bg);margin:5px auto 0;position:relative;z-index:1}
+.day h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:32px;text-transform:uppercase;line-height:1}
+.day p{color:var(--muted);line-height:1.7;font-size:15px;margin-top:8px;max-width:520px}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.pack{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.pack:hover{transform:translateY(-8px) rotate(-.4deg);border-color:#4a3d37}
+.pack .clap{height:26px;background:repeating-linear-gradient(115deg,#e9ded2 0 22px,#171312 22px 44px)}
+.pack.featured{border-color:var(--red);box-shadow:0 34px 70px -30px rgba(229,50,45,.55)}
+.pack.featured .clap{background:repeating-linear-gradient(115deg,var(--red) 0 22px,#171312 22px 44px)}
+.pack-in{padding:30px 28px 32px;display:flex;flex-direction:column;flex:1}
+.pack small{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
+.pack h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:42px;text-transform:uppercase;margin-top:8px;line-height:1}
+.pack .price{margin:18px 0 4px;font-size:15px;color:var(--muted)}
+.pack .price b{font-size:34px;color:#fff;font-weight:800;letter-spacing:-.02em}
+.pack ul{list-style:none;margin:20px 0 28px;display:grid;gap:12px;flex:1}
+.pack li{display:flex;gap:10px;color:#ded0c2;font-size:14.5px;line-height:1.5}
+.pack li::before{content:"✓";color:var(--red2);font-weight:800}
+.pack .btn{justify-content:center}
+
+/* brief builder */
+.brief{background:linear-gradient(160deg,#1a100e,#0d0b0a 55%);border-block:1px solid var(--line)}
+.brief-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:start}
+.field{margin-bottom:28px}
+.field>label{display:block;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:#141110;border:1px solid var(--line);color:#e6d9cb;padding:12px 18px;border-radius:6px;font-weight:600;font-size:14.5px;transition:.25s}
+.chips button.active{background:var(--red);border-color:var(--red);color:#fff}
+input[type=range]{width:100%;accent-color:var(--red);height:36px}
+.range-val{font-family:"IBM Plex Mono";color:var(--amber);font-size:14px}
+.estimate{position:sticky;top:36px;background:#0a0808;border:1px solid #3d332e;border-radius:8px;overflow:hidden}
+.estimate .clap{height:26px;background:repeating-linear-gradient(115deg,#e9ded2 0 22px,#171312 22px 44px)}
+.estimate-in{padding:28px}
+.estimate h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:36px;text-transform:uppercase}
+.est-rows{margin:20px 0;font-family:"IBM Plex Mono";font-size:13px}
+.est-rows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed #38302c;color:#e6d9cb}
+.est-rows span{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:11.5px}
+.est-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:6px 0 22px}
+.est-total span{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.est-total b{font-size:32px;font-weight:800;color:var(--amber);letter-spacing:-.02em;text-align:right}
+.estimate .btn{width:100%;justify-content:center;margin-bottom:12px}
+.estimate small{display:block;color:var(--muted);line-height:1.6;font-size:12.5px;text-align:center}
+.copied{color:#7ee2a0!important}
+
+/* faq + credits */
+.faq{max-width:860px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item button{width:100%;background:none;border:0;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;padding:24px 4px;font-weight:700;font-size:17px}
+.faq-item button span{color:var(--red2);font-size:24px;transition:.3s;flex:none}
+.faq-item.open button span{transform:rotate(45deg)}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-panel p{color:var(--muted);line-height:1.75;padding:0 4px 26px;max-width:720px;font-size:15.5px}
+footer{background:#060505;border-top:1px solid var(--line);padding:80px 48px 110px;text-align:center}
+footer .end{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:clamp(54px,8vw,110px);line-height:.95;text-transform:uppercase}
+footer .end em{font-style:normal;color:var(--red2)}
+.credits{margin:44px auto 0;max-width:520px;font-family:"IBM Plex Mono";font-size:13px;line-height:2.15;color:var(--muted)}
+.credits b{color:var(--ink);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+footer .fine{margin-top:44px;color:#7d6f63;font-size:13px;line-height:1.8}
+footer .fine a{color:var(--amber);padding:8px 4px;display:inline-block}
+
+@media(max-width:1020px){
+  .hero-body{grid-template-columns:1fr}
+  .slate{max-width:440px}
+  .callsheet,.brief-grid{grid-template-columns:1fr}
+  .callsheet-img{position:relative;top:0}
+  .callsheet-img img{height:380px}
+  .estimate{position:relative;top:0}
+  .packs{grid-template-columns:1fr;max-width:560px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid var(--line)}
+  .w1,.w2{grid-column:span 12;min-height:380px}
+  .w3,.w4,.w5{grid-column:span 6}
+}
+@media(max-width:760px){
+  .rail{display:none}
+  main{margin-left:0}
+  .topbar{display:flex;position:fixed;inset:0 0 auto 0;z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(6,5,5,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .logo{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:18px;letter-spacing:.08em;white-space:nowrap}
+  .topbar .logo b{color:var(--red2);font-weight:400}
+  .topbar nav{display:flex;gap:2px}
+  .topbar nav a{font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 6px}
+  section{padding:72px 20px}
+  .hero-body{padding:110px 20px 34px}
+  .hud{top:76px;left:20px;right:20px;font-size:10.5px}
+  .hud .meta{display:none}
+  .vf{inset:66px 12px 12px}
+  .vf .focus{left:70%;top:36%}
+  .scroll-hint{display:none}
+  h1{font-size:clamp(66px,19vw,96px)}
+  .scene-btn{grid-template-columns:1fr 44px;gap:8px 14px}
+  .scene-btn .no{grid-column:1}
+  .scene-btn .t{grid-column:1}
+  .scene-btn .d{display:none}
+  .scene-btn .plus{grid-column:2;grid-row:1/3}
+  .scene-panel-in{grid-template-columns:1fr;padding-left:8px}
+  .w3,.w4,.w5,.w6{grid-column:span 12;min-height:320px}
+  .frame{width:248px}.frame img{height:146px}
+  .day{grid-template-columns:64px 22px 1fr;gap:12px}
+  .day::before{left:74px}
+  footer{padding:64px 20px 100px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail" aria-label="Studio navigation">
+  <span class="holes"></span><span class="holes r"></span>
+  <a class="rail-logo" href="#top">CRIMSON <b>REEL</b></a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#packages">Packages</a>
+    <a href="#brief">Book a shoot</a>
+  </nav>
+  <div class="rec"><i></i>REC</div>
+</aside>
+
+<header class="topbar">
+  <a class="logo" href="#top">CRIMSON <b>REEL</b></a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#packages">Packages</a>
+    <a href="#brief">Book</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-img" id="heroImg"></div>
+    <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="focus"><b></b></div></div>
+    <div class="hud">
+      <div class="tc"><b>● REC</b>&nbsp; <span id="timecode">00:00:00:00</span></div>
+      <div class="meta">4K RAW · 24 FPS<br>ISO 800 · ƒ/2.8 · 5600K</div>
+    </div>
+    <div class="scroll-hint">Scroll — scene two ↓</div>
+    <div class="hero-body">
+      <div>
+        <span class="kicker">Film Production Studio</span>
+        <h1>We shoot<span class="outline">stories that</span><span class="red">stay with you.</span></h1>
+        <p class="hero-sub">Commercials, music videos, branded films and narrative shorts — written, shot and finished under one roof by a crew that treats every frame like the poster shot.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#brief">▶ Start your production</a>
+          <a class="btn btn-ghost" href="#work">Watch the work</a>
+        </div>
+      </div>
+      <div class="slate" aria-label="Production slate">
+        <div class="slate-top"></div>
+        <div class="slate-rows">
+          <div><span>Production</span><b>CRIMSON REEL</b></div>
+          <div><span>Scene</span><b>01 — THE HOOK</b></div>
+          <div><span>Take</span><b>01 · PERFECT</b></div>
+          <div><span>Director</span><b>IN-HOUSE CREW</b></div>
+          <div><span>Format</span><b>COMMERCIAL → FEATURE</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILM STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track" id="stripTrack">
+      <figure class="frame"><img src="assets/img1.jpg" alt=""><figcaption><span>Stage A — Night shoot</span><b>SC.04</b></figcaption></figure>
+      <figure class="frame"><img src="assets/img2.jpg" alt=""><figcaption><span>Clapper up</span><b>SC.07</b></figcaption></figure>
+      <figure class="frame"><img src="assets/img3.jpg" alt=""><figcaption><span>Director's monitor</span><b>SC.11</b></figcaption></figure>
+      <figure class="frame"><img src="assets/img4.jpg" alt=""><figcaption><span>Colour suite</span><b>POST</b></figcaption></figure>
+      <figure class="frame"><img src="assets/img5.jpg" alt=""><figcaption><span>Final grade</span><b>POST</b></figcaption></figure>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="scene-tag">Scene 02 — What we make</div>
+          <h2>The scene<br><em>breakdown</em></h2>
+        </div>
+        <p>Every production starts as a breakdown: what gets shot, who shoots it, and how it gets finished. Open a scene to see exactly what is inside.</p>
+      </div>
+      <div class="breakdown" id="breakdown">
+        <div class="scene open">
+          <button class="scene-btn" aria-expanded="true"><span class="no">SCENE 01</span><span class="t">Commercials &amp; Ads</span><span class="d">15s — 60s · TV / Social</span><span class="plus">+</span></button>
+          <div class="scene-panel"><div class="scene-panel-in"><span></span>
+            <p>Product films and brand ads built around one unforgettable image. Concept, casting, set design and a hero shot your audience remembers after one viewing.</p>
+            <ul><li>Concept &amp; storyboard</li><li>Casting &amp; locations</li><li>TV, cinema &amp; social cutdowns</li></ul>
+          </div></div>
+        </div>
+        <div class="scene">
+          <button class="scene-btn" aria-expanded="false"><span class="no">SCENE 02</span><span class="t">Music Videos</span><span class="d">Performance · Narrative</span><span class="plus">+</span></button>
+          <div class="scene-panel"><div class="scene-panel-in"><span></span>
+            <p>Performance energy or a full short-film story for your track. Lighting design, choreography blocking and edits cut to the beat, frame by frame.</p>
+            <ul><li>Treatment &amp; visual world</li><li>Multi-camera performance</li><li>Beat-synced edit &amp; grade</li></ul>
+          </div></div>
+        </div>
+        <div class="scene">
+          <button class="scene-btn" aria-expanded="false"><span class="no">SCENE 03</span><span class="t">Branded Films</span><span class="d">Documentary · Story</span><span class="plus">+</span></button>
+          <div class="scene-panel"><div class="scene-panel-in"><span></span>
+            <p>Real people, real places, cinema craft. Founder stories, factory floors and city portraits that make a brand feel human instead of loud.</p>
+            <ul><li>Interviews &amp; vérité coverage</li><li>Drone &amp; gimbal units</li><li>Subtitled multi-language versions</li></ul>
+          </div></div>
+        </div>
+        <div class="scene">
+          <button class="scene-btn" aria-expanded="false"><span class="no">SCENE 04</span><span class="t">Narrative &amp; Shorts</span><span class="d">Short film · Series pilot</span><span class="plus">+</span></button>
+          <div class="scene-panel"><div class="scene-panel-in"><span></span>
+            <p>Script-to-screen production for short films and pilots: scheduling, full crew, sound department and festival-ready delivery.</p>
+            <ul><li>Script breakdown &amp; schedule</li><li>Full crew &amp; equipment package</li><li>Festival DCP &amp; deliverables</li></ul>
+          </div></div>
+        </div>
+        <div class="scene">
+          <button class="scene-btn" aria-expanded="false"><span class="no">SCENE 05</span><span class="t">Post-Production</span><span class="d">Edit · Grade · Sound</span><span class="plus">+</span></button>
+          <div class="scene-panel"><div class="scene-panel-in"><span></span>
+            <p>Bring us your footage or let us finish ours. Offline edit, colour grade, sound design, VFX cleanup and mastering for every screen.</p>
+            <ul><li>Edit &amp; online finishing</li><li>HDR colour grade</li><li>Sound design &amp; mix</li></ul>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="scene-tag">Scene 03 — Selected work</div>
+          <h2>Recent<br><em>frames</em></h2>
+        </div>
+        <p>A few frames from the last seasons on set. Filter by production type to see the kind of film you are planning.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="active" data-filter="all">All work</button>
+        <button data-filter="commercial">Commercial</button>
+        <button data-filter="music">Music video</button>
+        <button data-filter="narrative">Narrative</button>
+        <button data-filter="post">Post</button>
+      </div>
+      <div class="work-grid" id="workGrid">
+        <article class="work w1" data-cat="commercial"><img src="assets/img1.jpg" alt="Cinema camera and crew on a red-lit soundstage"><span class="play">▶</span><div class="info"><small>Commercial · Automotive</small><h3>Midnight Garage</h3><p>A one-night stage build, red practicals and a single tracking move for a launch film.</p></div></article>
+        <article class="work w2" data-cat="music"><img src="assets/img2.jpg" alt="Clapperboard held in front of a performer on a red set"><span class="play">▶</span><div class="info"><small>Music video · Performance</small><h3>Red Room Session</h3><p>One set, one colour, three cameras — a performance video shot in a single day.</p></div></article>
+        <article class="work w3" data-cat="narrative"><img src="assets/img3.jpg" alt="Director watching monitors on a black and white film set"><span class="play">▶</span><div class="info"><small>Narrative · Short film</small><h3>Stage Three</h3><p>A monochrome short about the last projectionist in the city.</p></div></article>
+        <article class="work w4" data-cat="post"><img src="assets/img4.jpg" alt="Colour grading suite with multiple monitors"><span class="play">▶</span><div class="info"><small>Post · Colour</small><h3>The Grade Suite</h3><p>HDR finishing and look development for features and ads.</p></div></article>
+        <article class="work w5" data-cat="commercial"><img src="assets/img5.jpg" alt="Editing suite with a landscape film on screen"><span class="play">▶</span><div class="info"><small>Commercial · Travel</small><h3>Northbound</h3><p>Aerial unit and grade for a tourism campaign across three regions.</p></div></article>
+        <article class="work w6" data-cat="narrative"><img src="assets/img1.jpg" alt="Wide view of a film stage with scaffolding and lights" style="object-position:center 72%"><span class="play">▶</span><div class="info"><small>Narrative · Series pilot</small><h3>The Night Shift</h3><p>Full stage build, 40-person crew, six shooting days — a pilot delivered festival-ready.</p></div></article>
+      </div>
+      <div class="stats reveal" style="margin-top:56px">
+        <div class="stat"><b><span data-count="240">240</span><i>+</i></b><span>Productions delivered</span></div>
+        <div class="stat"><b><span data-count="18">18</span></b><span>Festival selections</span></div>
+        <div class="stat"><b><span data-count="96">96</span><i>%</i></b><span>Clients who return</span></div>
+        <div class="stat"><b><span data-count="12">12</span><i>y</i></b><span>Behind the camera</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="scene-tag">Scene 04 — How a shoot runs</div>
+          <h2>The call<br><em>sheet</em></h2>
+        </div>
+        <p>No chaos, no guesswork. Every Crimson Reel production runs off a call sheet — here is how your project moves from first call to final file.</p>
+      </div>
+      <div class="callsheet">
+        <figure class="callsheet-img reveal">
+          <img src="assets/img2.jpg" alt="Crew preparing a take with clapperboard and boom microphone">
+          <figcaption>Call time 06:00 · Stage A</figcaption>
+        </figure>
+        <div class="reveal">
+          <div class="day"><time>DAY 01</time><span class="dot"></span><div><h3>Brief &amp; treatment</h3><p>We listen first. You get a written treatment, visual references and a fixed quote — no hourly meters running.</p></div></div>
+          <div class="day"><time>DAY 03</time><span class="dot"></span><div><h3>Pre-production</h3><p>Casting, locations, storyboard and schedule locked. You approve every face and frame before we roll.</p></div></div>
+          <div class="day"><time>SHOOT</time><span class="dot"></span><div><h3>Production days</h3><p>Full crew, cinema cameras and a director's monitor with your name on the chair. Dailies shared the same evening.</p></div></div>
+          <div class="day"><time>POST</time><span class="dot"></span><div><h3>Edit &amp; grade</h3><p>First cut within a week, two revision rounds included, then colour, sound design and titles.</p></div></div>
+          <div class="day"><time>WRAP</time><span class="dot"></span><div><h3>Delivery</h3><p>Master files for TV, cinema and every social format, plus an archive of your project footage.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="scene-tag">Scene 05 — Production tiers</div>
+          <h2>Pick your<br><em>production</em></h2>
+        </div>
+        <p>Three starting points, all fully crewed and finished in-house. Final quotes are fixed after the treatment — these never creep upward mid-shoot.</p>
+      </div>
+      <div class="packs">
+        <article class="pack">
+          <div class="clap"></div>
+          <div class="pack-in">
+            <small>Take 01 · Half-day crew</small>
+            <h3>Spotlight</h3>
+            <p class="price">from <b>Rs 180,000</b></p>
+            <ul><li>Half-day shoot, lean crew of 4</li><li>One location, cinema camera</li><li>60-second hero edit</li><li>3 social cutdowns</li><li>Colour grade &amp; licensed music</li></ul>
+            <a class="btn btn-ghost" href="#brief" data-pack="Spotlight">Book Spotlight</a>
+          </div>
+        </article>
+        <article class="pack featured">
+          <div class="clap"></div>
+          <div class="pack-in">
+            <small>Take 02 · Most booked</small>
+            <h3>Featurette</h3>
+            <p class="price">from <b>Rs 450,000</b></p>
+            <ul><li>Full-day shoot, crew of 10</li><li>Two locations or stage build</li><li>Concept, casting &amp; storyboard</li><li>Hero film + 6 cutdowns</li><li>Sound design &amp; HDR grade</li></ul>
+            <a class="btn btn-red" href="#brief" data-pack="Featurette">Book Featurette</a>
+          </div>
+        </article>
+        <article class="pack">
+          <div class="clap"></div>
+          <div class="pack-in">
+            <small>Take 03 · Multi-day</small>
+            <h3>Premiere</h3>
+            <p class="price">from <b>Rs 1,200,000</b></p>
+            <ul><li>Multi-day production, full unit</li><li>Set construction &amp; art department</li><li>Drone, gimbal &amp; crane units</li><li>TV / cinema mastering (DCP)</li><li>Festival &amp; press deliverables</li></ul>
+            <a class="btn btn-ghost" href="#brief" data-pack="Premiere">Book Premiere</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIEF BUILDER -->
+  <section class="brief" id="brief">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="scene-tag">Final scene — Your production</div>
+          <h2>Build your<br><em>shoot brief</em></h2>
+        </div>
+        <p>Answer four quick choices and get a ballpark budget instantly. Send the brief and we reply with a treatment and fixed quote.</p>
+      </div>
+      <div class="brief-grid">
+        <div>
+          <div class="field">
+            <label>01 · Production type</label>
+            <div class="chips" id="typeChips">
+              <button class="active" data-rate="180000" data-label="Commercial / Ad">Commercial</button>
+              <button data-rate="260000" data-label="Music video">Music video</button>
+              <button data-rate="220000" data-label="Branded film">Branded film</button>
+              <button data-rate="380000" data-label="Narrative short">Narrative short</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>02 · Shooting days — <span class="range-val" id="daysVal">1 day</span></label>
+            <input type="range" id="days" min="1" max="10" value="1" aria-label="Shooting days">
+          </div>
+          <div class="field">
+            <label>03 · Crew size</label>
+            <div class="chips" id="crewChips">
+              <button data-mult="1" data-label="Lean crew (4)">Lean · 4</button>
+              <button class="active" data-mult="1.6" data-label="Standard crew (10)">Standard · 10</button>
+              <button data-mult="2.4" data-label="Full unit (25+)">Full unit · 25+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>04 · Extras</label>
+            <div class="chips" id="extraChips">
+              <button data-cost="90000" data-label="Drone unit">Drone unit</button>
+              <button data-cost="140000" data-label="Set build">Set build</button>
+              <button data-cost="70000" data-label="Original score">Original score</button>
+              <button data-cost="110000" data-label="VFX package">VFX package</button>
+            </div>
+          </div>
+        </div>
+        <aside class="estimate" aria-live="polite">
+          <div class="clap"></div>
+          <div class="estimate-in">
+            <h3>Your slate</h3>
+            <div class="est-rows">
+              <div><span>Production</span><b id="estType">Commercial / Ad</b></div>
+              <div><span>Schedule</span><b id="estDays">1 shooting day</b></div>
+              <div><span>Crew</span><b id="estCrew">Standard crew (10)</b></div>
+              <div><span>Extras</span><b id="estExtras">None</b></div>
+            </div>
+            <div class="est-total"><span>Ballpark budget</span><b id="estTotal">Rs 288,000</b></div>
+            <a class="btn btn-red" id="sendBrief" href="mailto:hello@crimsonreel.studio?subject=Production%20brief">✉ Send this brief</a>
+            <button class="btn btn-ghost" id="copyBrief" type="button">Copy brief text</button>
+            <small id="copyNote">Ballpark only — your fixed quote comes with the treatment, within two working days.</small>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="scene-tag">Behind the scenes</div>
+          <h2>Before you<br><em>call action</em></h2>
+        </div>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item"><button aria-expanded="false">How far ahead should we book?<span>+</span></button><div class="faq-panel"><p>Two to three weeks is comfortable for commercials and music videos. Narrative and multi-day productions usually need four to six weeks for casting and set builds — but ask anyway, gaps in the schedule do open up.</p></div></div>
+        <div class="faq-item"><button aria-expanded="false">Do you travel for shoots?<span>+</span></button><div class="faq-panel"><p>Yes. The core crew travels with a compact cinema package, and we hire trusted local crew and equipment at the destination to keep travel costs sensible.</p></div></div>
+        <div class="faq-item"><button aria-expanded="false">Who owns the footage?<span>+</span></button><div class="faq-panel"><p>You do. Masters, cutdowns and the project archive are delivered to you, with full usage rights for the finished films. We only ask to show the work in our reel.</p></div></div>
+        <div class="faq-item"><button aria-expanded="false">Can you finish footage we already shot?<span>+</span></button><div class="faq-panel"><p>Absolutely — post-production is its own department here. Send the rushes and we will edit, grade, mix and master, or rescue a cut that is not landing.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="end">That's<br><em>a wrap.</em></div>
+    <div class="credits">
+      <div><b>Studio</b> &nbsp; Crimson Reel — Film Production</div>
+      <div><b>Stage</b> &nbsp; Unit 7, Studio Lane · Open Mon–Sat</div>
+      <div><b>Bookings</b> &nbsp; hello@crimsonreel.studio</div>
+      <div><b>Call sheet</b> &nbsp; Replies within two working days</div>
+    </div>
+    <p class="fine">© <span id="year"></span> Crimson Reel Studio. Every frame above was shot on our stages.<br>
+    <a href="#services">Services</a> · <a href="#work">Work</a> · <a href="#packages">Packages</a> · <a href="#brief">Book a shoot</a></p>
+  </footer>
+</main>
+
+<script>
+// live timecode
+(function(){
+  var el=document.getElementById('timecode'),start=Date.now();
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var ms=Date.now()-start, f=Math.floor(ms/1000*24)%24, s=Math.floor(ms/1000)%60,
+        m=Math.floor(ms/60000)%60, h=Math.floor(ms/3600000)%24;
+    el.textContent=pad(h)+':'+pad(m)+':'+pad(s)+':'+pad(f);
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// duplicate film strip for seamless loop
+(function(){var t=document.getElementById('stripTrack');t.innerHTML+=t.innerHTML;})();
+
+// hero parallax (pointer, desktop)
+(function(){
+  var hero=document.querySelector('.hero'),img=document.getElementById('heroImg');
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect(),
+        x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    img.style.translate=(-x*18)+'px '+(-y*12)+'px';
+  });
+})();
+
+// reveal on scroll + counters
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(function(n){
+        if(n.dataset.done)return;n.dataset.done=1;
+        var target=+n.dataset.count,t0=performance.now();
+        (function step(t){
+          var p=Math.min((t-t0)/1400,1);
+          n.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+          if(p<1)requestAnimationFrame(step);
+        })(t0);
+      });
+      io.unobserve(e.target);
+    });
+  },{threshold:.08,rootMargin:'0px 0px 18% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')});document.querySelectorAll('[data-count]').forEach(function(n){if(!n.dataset.done){n.dataset.done=1;n.textContent=n.dataset.count}})},2600);
+})();
+
+// accordions (services + faq)
+function accordion(rootSel,itemSel,btnSel,panelSel,single){
+  document.querySelectorAll(rootSel+' '+itemSel).forEach(function(item){
+    var btn=item.querySelector(btnSel),panel=item.querySelector(panelSel);
+    function set(open){
+      item.classList.toggle('open',open);
+      btn.setAttribute('aria-expanded',open);
+      panel.style.maxHeight=open?panel.scrollHeight+'px':'0px';
+    }
+    if(item.classList.contains('open'))set(true);
+    btn.addEventListener('click',function(){
+      var willOpen=!item.classList.contains('open');
+      if(single)document.querySelectorAll(rootSel+' '+itemSel+'.open').forEach(function(o){
+        if(o!==item){o.classList.remove('open');
+          o.querySelector(btnSel).setAttribute('aria-expanded','false');
+          o.querySelector(panelSel).style.maxHeight='0px';}
+      });
+      set(willOpen);
+    });
+  });
+}
+accordion('#breakdown','.scene','.scene-btn','.scene-panel',true);
+accordion('#faqList','.faq-item','button','.faq-panel',true);
+
+// work filter
+(function(){
+  var btns=document.querySelectorAll('#filters button'),
+      cards=document.querySelectorAll('#workGrid .work');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      var f=b.dataset.filter;
+      cards.forEach(function(c){
+        c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f);
+      });
+    });
+  });
+})();
+
+// brief builder / estimate
+(function(){
+  var state={rate:180000,type:'Commercial / Ad',days:1,mult:1.6,crew:'Standard crew (10)',extras:{}};
+  var fmt=function(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')};
+  function render(){
+    var extraTotal=0,extraNames=[];
+    Object.keys(state.extras).forEach(function(k){extraTotal+=state.extras[k];extraNames.push(k)});
+    var total=state.rate*state.days*state.mult+extraTotal;
+    document.getElementById('estType').textContent=state.type;
+    document.getElementById('estDays').textContent=state.days+(state.days===1?' shooting day':' shooting days');
+    document.getElementById('estCrew').textContent=state.crew;
+    document.getElementById('estExtras').textContent=extraNames.length?extraNames.join(', '):'None';
+    document.getElementById('estTotal').textContent=fmt(total);
+    var brief='CRIMSON REEL — PRODUCTION BRIEF\n'+
+      'Production: '+state.type+'\nSchedule: '+state.days+' shooting day(s)\n'+
+      'Crew: '+state.crew+'\nExtras: '+(extraNames.length?extraNames.join(', '):'None')+'\n'+
+      'Ballpark budget: '+fmt(total)+'\n\nProject details: ';
+    document.getElementById('sendBrief').href=
+      'mailto:hello@crimsonreel.studio?subject='+encodeURIComponent('Production brief — '+state.type)+
+      '&body='+encodeURIComponent(brief);
+    return brief;
+  }
+  function single(id,fn){
+    document.querySelectorAll(id+' button').forEach(function(b){
+      b.addEventListener('click',function(){
+        document.querySelectorAll(id+' button').forEach(function(x){x.classList.remove('active')});
+        b.classList.add('active');fn(b);render();
+      });
+    });
+  }
+  single('#typeChips',function(b){state.rate=+b.dataset.rate;state.type=b.dataset.label});
+  single('#crewChips',function(b){state.mult=+b.dataset.mult;state.crew=b.dataset.label});
+  document.querySelectorAll('#extraChips button').forEach(function(b){
+    b.addEventListener('click',function(){
+      b.classList.toggle('active');
+      if(b.classList.contains('active'))state.extras[b.dataset.label]=+b.dataset.cost;
+      else delete state.extras[b.dataset.label];
+      render();
+    });
+  });
+  var days=document.getElementById('days');
+  days.addEventListener('input',function(){
+    state.days=+days.value;
+    document.getElementById('daysVal').textContent=state.days+(state.days===1?' day':' days');
+    render();
+  });
+  document.getElementById('copyBrief').addEventListener('click',function(){
+    var note=document.getElementById('copyNote'),text=render();
+    function done(){note.textContent='Brief copied — paste it anywhere to send it to us.';note.classList.add('copied');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}catch(e){}
+      ta.remove();
+    }
+  });
+  render();
+})();
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
